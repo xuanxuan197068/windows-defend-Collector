@@ -1,0 +1,74 @@
+---Attempt: Get-GPO -All (GroupPolicy module)---
+
+
+Id               : 31b2f340-016d-11d2-945f-00c04fb984f9
+DisplayName      : Default Domain Policy
+Path             : cn={31B2F340-016D-11D2-945F-00C04FB984F9},cn=policies,cn=system,DC=rd,DC=com
+Owner            : RD\Domain Admins
+DomainName       : rd.com
+CreationTime     : 2024/11/23 14:30:07
+ModificationTime : 2024/11/29 23:03:52
+User             : Microsoft.GroupPolicy.UserConfiguration
+Computer         : Microsoft.GroupPolicy.ComputerConfiguration
+GpoStatus        : AllSettingsEnabled
+WmiFilter        :
+Description      :
+
+Id               : 6ac1786c-016f-11d2-945f-00c04fb984f9
+DisplayName      : Default Domain Controllers Policy
+Path             : cn={6AC1786C-016F-11D2-945F-00C04fB984F9},cn=policies,cn=system,DC=rd,DC=com
+Owner            : RD\Domain Admins
+DomainName       : rd.com
+CreationTime     : 2024/11/23 14:30:07
+ModificationTime : 2024/11/23 14:36:44
+User             : Microsoft.GroupPolicy.UserConfiguration
+Computer         : Microsoft.GroupPolicy.ComputerConfiguration
+GpoStatus        : AllSettingsEnabled
+WmiFilter        :
+Description      :
+
+
+
+
+[INFO] GpoReportPath not provided; skip Get-GPOReport.
+[INFO] GpResultHtmlPath not provided; skip gpresult.
+RETURN_CODE=0
+PS C:\Users\Administrator.RD\Desktop> .\Get-GPOs.ps1 C:\GpoReport.html C:\GpResultHtml.html
+---Domain Membership (Get-ComputerInfo)---
+
+
+CsPartOfDomain : True
+CsDomain       : rd.com
+CsDomainRole   : BackupDomainController
+
+
+
+
+---Attempt: Get-GPO -All (GroupPolicy module)---
+
+
+Id               : 31b2f340-016d-11d2-945f-00c04fb984f9
+DisplayName      : Default Domain Policy
+Path             : cn={31B2F340-016D-11D2-945F-00C04FB984F9},cn=policies,cn=system,DC=rd,DC=com
+Owner            : RD\Domain Admins
+DomainName       : rd.com
+CreationTime     : 2024/11/23 14:30:07
+ModificationTime : 2024/11/29 23:03:52
+User             : Microsoft.GroupPolicy.UserConfiguration
+Computer         : Microsoft.GroupPolicy.ComputerConfiguration
+GpoStatus        : AllSettingsEnabled
+WmiFilter        :
+Description      :
+
+Id               : 6ac1786c-016f-11d2-945f-00c04fb984f9
+DisplayName      : Default Domain Controllers Policy
+Path             : cn={6AC1786C-016F-11D2-945F-00C04fB984F9},cn=policies,cn=system,DC=rd,DC=com
+Owner            : RD\Domain Admins
+DomainName       : rd.com
+CreationTime     : 2024/11/23 14:30:07
+ModificationTime : 2024/11/23 14:36:44
+User             : Microsoft.GroupPolicy.UserConfiguration
+Computer         : Microsoft.GroupPolicy.ComputerConfiguration
+GpoStatus        : AllSettingsEnabled
+WmiFilter        :
+Description      :

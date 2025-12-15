@@ -1,0 +1,699 @@
+---Run: wevtutil qe "Microsoft-Windows-LAPS/Operational" /c:50 /rd:true /f:text---
+Event[0]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2025-12-15T21:41:11.4420000Z
+  Event ID: 10004
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略处理成功。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[1]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2025-12-15T21:41:11.4410000Z
+  Event ID: 10024
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略已配置为禁用。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[2]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2025-12-15T21:41:11.4360000Z
+  Event ID: 10003
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略处理现在正在启动。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[3]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2025-12-15T21:40:37.1630000Z
+  Event ID: 10000
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+已成功加载和初始化本地管理员密码功能。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[4]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2025-10-16T18:49:34.9060000Z
+  Event ID: 10004
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略处理成功。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[5]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2025-10-16T18:49:34.9050000Z
+  Event ID: 10024
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略已配置为禁用。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[6]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2025-10-16T18:49:34.8990000Z
+  Event ID: 10003
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略处理现在正在启动。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[7]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2025-10-16T18:39:34.8940000Z
+  Event ID: 10000
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+已成功加载和初始化本地管理员密码功能。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[8]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T23:14:36.8460000Z
+  Event ID: 10004
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略处理成功。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[9]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T23:14:36.8460000Z
+  Event ID: 10024
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略已配置为禁用。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[10]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T23:14:36.8410000Z
+  Event ID: 10003
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略处理现在正在启动。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[11]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T22:14:36.8200000Z
+  Event ID: 10004
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略处理成功。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[12]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T22:14:36.8200000Z
+  Event ID: 10024
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略已配置为禁用。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[13]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T22:14:36.8150000Z
+  Event ID: 10003
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略处理现在正在启动。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[14]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T22:04:36.8100000Z
+  Event ID: 10000
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+已成功加载和初始化本地管理员密码功能。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[15]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T20:55:12.8460000Z
+  Event ID: 10004
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略处理成功。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[16]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T20:55:12.8460000Z
+  Event ID: 10024
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略已配置为禁用。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[17]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T20:55:12.8420000Z
+  Event ID: 10003
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略处理现在正在启动。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[18]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T19:55:12.8260000Z
+  Event ID: 10004
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略处理成功。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[19]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T19:55:12.8250000Z
+  Event ID: 10024
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略已配置为禁用。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[20]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T19:55:12.8210000Z
+  Event ID: 10003
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略处理现在正在启动。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[21]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T19:45:12.8170000Z
+  Event ID: 10000
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+已成功加载和初始化本地管理员密码功能。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[22]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T19:26:34.8930000Z
+  Event ID: 10000
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+已成功加载和初始化本地管理员密码功能。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[23]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T18:24:20.8920000Z
+  Event ID: 10004
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略处理成功。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[24]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T18:24:20.8920000Z
+  Event ID: 10024
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略已配置为禁用。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[25]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T18:24:20.8890000Z
+  Event ID: 10003
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略处理现在正在启动。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[26]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T17:24:20.8890000Z
+  Event ID: 10004
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略处理成功。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[27]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T17:24:20.8890000Z
+  Event ID: 10024
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略已配置为禁用。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[28]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T17:24:20.8830000Z
+  Event ID: 10003
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略处理现在正在启动。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[29]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T17:14:20.8790000Z
+  Event ID: 10000
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+已成功加载和初始化本地管理员密码功能。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[30]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T16:40:04.9000000Z
+  Event ID: 10004
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略处理成功。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[31]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T16:40:04.8990000Z
+  Event ID: 10024
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略已配置为禁用。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[32]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T16:40:04.8940000Z
+  Event ID: 10003
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略处理现在正在启动。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[33]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T15:40:04.8870000Z
+  Event ID: 10004
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略处理成功。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[34]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T15:40:04.8860000Z
+  Event ID: 10024
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略已配置为禁用。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[35]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T15:40:04.8810000Z
+  Event ID: 10003
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略处理现在正在启动。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[36]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T15:30:04.8950000Z
+  Event ID: 10000
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+已成功加载和初始化本地管理员密码功能。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[37]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T15:14:47.0180000Z
+  Event ID: 10004
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略处理成功。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[38]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T15:14:47.0180000Z
+  Event ID: 10024
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略已配置为禁用。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[39]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T15:14:47.0130000Z
+  Event ID: 10003
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+LAPS 策略处理现在正在启动。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+Event[40]:
+  Log Name: Microsoft-Windows-LAPS/Operational
+  Source: Microsoft-Windows-LAPS
+  Date: 2024-11-29T15:04:47.0240000Z
+  Event ID: 10000
+  Task: N/A
+  Level: 信息
+  Opcode: 信息
+  Keyword: N/A
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: Win10-Book-2.rd.com
+  Description: 
+已成功加载和初始化本地管理员密码功能。
+ 
+ 有关详细信息，请参阅https://go.microsoft.com/fwlink/?linkid=2220550。
+
+RETURN_CODE=0

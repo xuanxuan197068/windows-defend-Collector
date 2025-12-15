@@ -124,6 +124,10 @@ foreach($k in $keys) {
 }
 
 
-if($anySuccess) { $global:LASTEXITCODE = 0 } else { $global:LASTEXITCODE = 1 }
+if($anySuccess) { $final = 0 } else { $final = 1 }
 
+$global:LASTEXITCODE = $final
 $out
+Write-Output ("RETURN_CODE={0}" -f $final)
+
+

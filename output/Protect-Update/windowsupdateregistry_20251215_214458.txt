@@ -1,0 +1,88 @@
+---Attempt: Registry read HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate ---
+[REG] HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate:
+
+
+SetAutoRestartNotificationConfig : 0
+PSPath                           : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\W
+                                   indows\WindowsUpdate
+PSParentPath                     : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\W
+                                   indows
+PSChildName                      : WindowsUpdate
+PSDrive                          : HKLM
+PSProvider                       : Microsoft.PowerShell.Core\Registry
+
+
+
+
+[REG] HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate:HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU
+
+
+NoAutoUpdate       : 1
+NoAUShutdownOption : 1
+PSPath             : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows
+                     Update\AU
+PSParentPath       : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows
+                     Update
+PSChildName        : AU
+PSProvider         : Microsoft.PowerShell.Core\Registry
+
+
+
+
+---Attempt: Registry read HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU ---
+[REG] HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU:
+
+
+NoAutoUpdate       : 1
+NoAUShutdownOption : 1
+PSPath             : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows
+                     Update\AU
+PSParentPath       : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows
+                     Update
+PSChildName        : AU
+PSDrive            : HKLM
+PSProvider         : Microsoft.PowerShell.Core\Registry
+
+
+
+
+---Attempt: Registry read HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update ---
+[REG] HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update:
+
+[REG] HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update:HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\CommitRequired
+
+[REG] HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update:HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\LastOnlineScanTimeForAppCategory
+
+[REG] HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update:HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\Power
+
+
+Firmware-Final                  : 30
+OfferInstallAtShutdown-Final    : 40
+ContinueInstallAtShutdown-Final : 10
+FirmwareForcedInstall-Final     : 35
+PSPath                          : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Cur
+                                  rentVersion\WindowsUpdate\Auto Update\Power
+PSParentPath                    : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Cur
+                                  rentVersion\WindowsUpdate\Auto Update
+PSChildName                     : Power
+PSProvider                      : Microsoft.PowerShell.Core\Registry
+
+
+
+
+[REG] HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update:HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RequestedAppCategories
+
+
+Name                           Value                                                                                   
+----                           -----                                                                                   
+HKLM:\SOFTWARE\Microsoft\Wi... {}                                                                                      
+HKLM:\SOFTWARE\Policies\Mic... {NoAutoUpdate, NoAUShutdownOption}                                                      
+HKLM:\SOFTWARE\Microsoft\Wi... {}                                                                                      
+HKLM:\SOFTWARE\Microsoft\Wi... {OfferInstallAtShutdown-Final, Firmware-Final, FirmwareForcedInstall-Final, ContinueI...
+HKLM:\SOFTWARE\Microsoft\Wi... {}                                                                                      
+HKLM:\SOFTWARE\Policies\Mic... {NoAutoUpdate, NoAUShutdownOption}                                                      
+HKLM:\SOFTWARE\Microsoft\Wi... {}                                                                                      
+HKLM:\SOFTWARE\Policies\Mic... {SetAutoRestartNotificationConfig}                                                      
+RETURN_CODE=0
+
+

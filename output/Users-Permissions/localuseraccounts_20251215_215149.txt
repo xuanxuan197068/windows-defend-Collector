@@ -1,0 +1,92 @@
+---Attempt: Get-LocalUser (Microsoft.PowerShell.LocalAccounts)---
+
+
+Name                  : Administrator
+SID                   : S-1-5-21-86141825-4198905565-3109298994-500
+Enabled               : True
+Description           : 管理计算机(域)的内置帐户
+PasswordRequired      : True
+PasswordNeverExpires  : 
+UserMayChangePassword : True
+LastLogon             : 2025/12/15 21:27:58
+PasswordLastSet       : 2025/12/15 21:40:53
+AccountExpires        : 
+PrincipalSource       : Local
+ObjectClass           : 用户
+
+
+
+
+
+
+Name                  : DefaultAccount
+SID                   : S-1-5-21-86141825-4198905565-3109298994-503
+Enabled               : False
+Description           : 系统管理的用户帐户。
+PasswordRequired      : False
+PasswordNeverExpires  : 
+UserMayChangePassword : True
+LastLogon             : 
+PasswordLastSet       : 
+AccountExpires        : 
+PrincipalSource       : Local
+ObjectClass           : 用户
+
+
+
+
+
+
+Name                  : defaultuser0
+SID                   : S-1-5-21-86141825-4198905565-3109298994-1000
+Enabled               : False
+Description           : 
+PasswordRequired      : True
+PasswordNeverExpires  : 
+UserMayChangePassword : True
+LastLogon             : 2022/10/24 16:31:14
+PasswordLastSet       : 2022/10/24 16:31:04
+AccountExpires        : 
+PrincipalSource       : Local
+ObjectClass           : 用户
+
+
+
+
+
+
+Name                  : Guest
+SID                   : S-1-5-21-86141825-4198905565-3109298994-501
+Enabled               : False
+Description           : 供来宾访问计算机或访问域的内置帐户
+PasswordRequired      : False
+PasswordNeverExpires  : 
+UserMayChangePassword : False
+LastLogon             : 
+PasswordLastSet       : 
+AccountExpires        : 
+PrincipalSource       : Local
+ObjectClass           : 用户
+
+
+
+
+
+
+Name                  : WDAGUtilityAccount
+SID                   : S-1-5-21-86141825-4198905565-3109298994-504
+Enabled               : False
+Description           : 系统为 Windows Defender 应用程序防护方案管理和使用的用户帐户。
+PasswordRequired      : True
+PasswordNeverExpires  : 
+UserMayChangePassword : True
+LastLogon             : 
+PasswordLastSet       : 2022/10/24 16:29:27
+AccountExpires        : 
+PrincipalSource       : Local
+ObjectClass           : 用户
+
+
+
+
+RETURN_CODE=0

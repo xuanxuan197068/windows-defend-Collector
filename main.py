@@ -2,6 +2,8 @@ import subprocess
 import sys
 from pathlib import Path
 from typing import List, Optional
+from datetime import datetime
+import os
 
 
 
@@ -38,6 +40,10 @@ elif SCRIPTS.get(sys.argv[1],0) == 0:
 SCRIPT_BASE_DIR = Path(__file__).parent / "CollectPolicyScript"
 SCRIPT_PATH = SCRIPT_BASE_DIR / SCRIPTS[sys.argv[1]]
 POWERSHELL = "powershell"  # 如果用 PowerShell 7，可以改成 "pwsh"
+
+# ===== 输出目录配置 =====
+OUTPUT_DIR = Path(__file__).parent / "output"
+OUTPUT_DIR.mkdir(exist_ok=True)  # 确保输出目录存在
 
 # ===== 2. 调用 PowerShell 脚本 =====
 def run_powershell_script(script_path: Path, extra_args: Optional[List[str]] = None) -> str:
@@ -183,6 +189,28 @@ def parse_output(output_text: str):
     return sections, return_code
 
 
+def save_to_file(script_name: str, output: str):
+    """
+    将采集结果原封不动保存到文件中。
+    
+    参数:
+        script_name: 脚本名称（如 'bitlockerstatus'）
+        output: 原始输出内容
+    
+    返回:
+        保存的文件路径
+    """
+    # 生成带时间戳的文件名
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    filename = f"{script_name}_{timestamp}.txt"
+    filepath = OUTPUT_DIR / filename
+    
+    with open(filepath, 'w', encoding='utf-8') as f:
+        f.write(output)
+    
+    return filepath
+
+
 def main():
     if not Path(SCRIPT_PATH).exists():
         print(f"[ERROR] 找不到脚本: {SCRIPT_PATH}")
@@ -218,6 +246,13 @@ def main():
     # 4. 最后单独输出一次 RETURN_CODE
     print("\n===== RETURN_CODE =====")
     print(return_code)
+
+    # 5. 如果返回码为0，保存结果到文件
+    if return_code == 0:
+        script_name = sys.argv[1]
+        saved_path = save_to_file(script_name, output)
+        print("\n===== 结果已保存 =====")
+        print(f"文件路径: {saved_path}")
 
 
 if __name__ == "__main__":

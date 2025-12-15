@@ -1,0 +1,22 @@
+---Get-BitLockerVolume (all)---
+
+
+ComputerName         : WIN10-BOOK-2
+MountPoint           : C:
+EncryptionMethod     : None
+AutoUnlockEnabled    : 
+AutoUnlockKeyStored  : 
+MetadataVersion      : 0
+VolumeStatus         : FullyDecrypted
+ProtectionStatus     : Off
+LockStatus           : Unlocked
+EncryptionPercentage : 0
+WipePercentage       : 0
+VolumeType           : OperatingSystem
+CapacityGB           : 69.40213
+KeyProtector         : {}
+
+
+
+
+RETURN_CODE=0
