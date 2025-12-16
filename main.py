@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 from typing import List, Optional
 from datetime import datetime
-import os
+import shutil
 
 
 
@@ -28,17 +28,24 @@ SCRIPTS = {
     "uacsettings": "Users-Permissions/Get-UACSettings.ps1",
 }
 
+# 不需要参数的脚本列表（用于 all 模式）
+SCRIPTS_NO_ARGS = [
+    "bitlockerstatus",
+    "certificatestores",
+    "lapsoperationallogs",
+    "lapssettings",
+    "firewallrules",
+    "installedpatches",
+    "updatelog",
+    "windowsdefenderstatus",
+    "windowsupdateregistry",
+    "auditpolicy",
+    "servicessecurity",
+    "localuseraccounts",
+    "uacsettings",
+]
 
-
-# ===== 1. 基本配置 =====
-if len(sys.argv) < 2:
-    print("argv not enough")
-    sys.exit(3)
-elif SCRIPTS.get(sys.argv[1],0) == 0:
-    print("argv invaild")
-    sys.exit(4)
 SCRIPT_BASE_DIR = Path(__file__).parent / "CollectPolicyScript"
-SCRIPT_PATH = SCRIPT_BASE_DIR / SCRIPTS[sys.argv[1]]
 POWERSHELL = "powershell"  # 如果用 PowerShell 7，可以改成 "pwsh"
 
 # ===== 输出目录配置 =====
@@ -78,7 +85,7 @@ def run_powershell_script(script_path: Path, extra_args: Optional[List[str]] = N
     return completed.stdout
 
 # 对于GPO策略的获取，需要对生成文件进一步处理读取
-def ReadGpoContent():
+def ReadGpoContent(script_path: Path, save_html: bool = False):
     
     # 1. 获取当前目录作为输出基准
     base_dir = Path(__file__).parent.resolve()
@@ -88,7 +95,7 @@ def ReadGpoContent():
 
     # 2. 调用脚本（传入两个绝对路径）
     output = run_powershell_script(
-        SCRIPT_PATH,
+        script_path,
         extra_args=[str(gpo_report), str(gpresult_report)]
     )
 
@@ -109,8 +116,19 @@ def ReadGpoContent():
                 f.readline()  # Skip the first 200 lines
             gpresult_text = f.read()
 
+    # 4. 如果需要保存 HTML 文件，复制到 output 目录
+    gpo_html_saved = None
+    gpresult_html_saved = None
+    if save_html:
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        if gpo_report.exists():
+            gpo_html_saved = OUTPUT_DIR / f"GPO_Report_{timestamp}.html"
+            shutil.copy(str(gpo_report), str(gpo_html_saved))
+        if gpresult_report.exists():
+            gpresult_html_saved = OUTPUT_DIR / f"GPResult_Report_{timestamp}.html"
+            shutil.copy(str(gpresult_report), str(gpresult_html_saved))
 
-    # 4. 删除文件
+    # 5. 删除临时文件
     try:
         if gpo_report.exists():
             gpo_report.unlink()
@@ -119,11 +137,13 @@ def ReadGpoContent():
     except Exception as e:
         print(f"[WARN] 删除报告文件失败: {e}")
 
-    # 5. 返回给主程序处理
+    # 6. 返回给主程序处理
     return {
         "overall": overall_text,
         "gpresult": gpresult_text,
-        "raw_output": output
+        "raw_output": output,
+        "gpo_html_path": gpo_html_saved,
+        "gpresult_html_path": gpresult_html_saved,
     }
     
 
@@ -189,20 +209,21 @@ def parse_output(output_text: str):
     return sections, return_code
 
 
-def save_to_file(script_name: str, output: str):
+def save_to_file(script_name: str, output: str, suffix: str = ""):
     """
     将采集结果原封不动保存到文件中。
     
     参数:
         script_name: 脚本名称（如 'bitlockerstatus'）
         output: 原始输出内容
+        suffix: 可选后缀（如 '_Application'）
     
     返回:
         保存的文件路径
     """
     # 生成带时间戳的文件名
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    filename = f"{script_name}_{timestamp}.txt"
+    filename = f"{script_name}{suffix}_{timestamp}.txt"
     filepath = OUTPUT_DIR / filename
     
     with open(filepath, 'w', encoding='utf-8') as f:
@@ -211,29 +232,167 @@ def save_to_file(script_name: str, output: str):
     return filepath
 
 
-def main():
-    if not Path(SCRIPT_PATH).exists():
-        print(f"[ERROR] 找不到脚本: {SCRIPT_PATH}")
-        sys.exit(1)
+def run_single_script(script_name: str, extra_args: Optional[List[str]] = None, save_html: bool = False):
+    """
+    运行单个脚本并返回结果。
+    
+    参数:
+        script_name: 脚本名称
+        extra_args: 额外参数
+        save_html: 是否保存 GPO 的 HTML 文件
+    
+    返回:
+        (output, return_code, extra_info)
+    """
+    script_path = SCRIPT_BASE_DIR / SCRIPTS[script_name]
+    
+    if not script_path.exists():
+        print(f"[ERROR] 找不到脚本: {script_path}")
+        return None, None, None
+    
+    extra_info = {}
+    
+    if script_name == "gpos":
+        raw_result = ReadGpoContent(script_path, save_html=save_html)
+        output = raw_result["raw_output"]
+        extra_info = raw_result
+    else:
+        output = run_powershell_script(script_path, extra_args)
+    
+    sections, return_code = parse_output(output)
+    
+    return output, return_code, extra_info
 
+
+def run_all_policies():
+    """
+    运行所有策略采集脚本并保存结果。
+    """
+    print("=" * 60)
+    print("开始采集所有策略...")
+    print("=" * 60)
+    
+    success_count = 0
+    fail_count = 0
+    results = []
+    
+    # 1. 运行不需要参数的脚本
+    for script_name in SCRIPTS_NO_ARGS:
+        print(f"\n>>> 正在采集: {script_name}")
+        output, return_code, _ = run_single_script(script_name)
+        
+        if return_code == 0:
+            saved_path = save_to_file(script_name, output)
+            print(f"    [成功] 已保存到: {saved_path}")
+            success_count += 1
+            results.append((script_name, "成功", str(saved_path)))
+        else:
+            print(f"    [失败] 返回码: {return_code}")
+            fail_count += 1
+            results.append((script_name, "失败", f"返回码={return_code}"))
+    
+    # 2. 运行 eventslog（三种日志类型）
+    log_types = ["Application", "System", "Security"]
+    for log_type in log_types:
+        script_name = "eventslog"
+        print(f"\n>>> 正在采集: {script_name} ({log_type})")
+        output, return_code, _ = run_single_script(script_name, extra_args=[log_type, "50"])
+        
+        if return_code == 0:
+            saved_path = save_to_file(script_name, output, suffix=f"_{log_type}")
+            print(f"    [成功] 已保存到: {saved_path}")
+            success_count += 1
+            results.append((f"{script_name}_{log_type}", "成功", str(saved_path)))
+        else:
+            print(f"    [失败] 返回码: {return_code}")
+            fail_count += 1
+            results.append((f"{script_name}_{log_type}", "失败", f"返回码={return_code}"))
+    
+    # 3. 运行 passwordpolicy（Local 和 Domain）
+    policy_scopes = ["Local", "Domain"]
+    for scope in policy_scopes:
+        script_name = "passwordpolicy"
+        print(f"\n>>> 正在采集: {script_name} ({scope})")
+        output, return_code, _ = run_single_script(script_name, extra_args=[scope])
+        
+        if return_code == 0:
+            saved_path = save_to_file(script_name, output, suffix=f"_{scope}")
+            print(f"    [成功] 已保存到: {saved_path}")
+            success_count += 1
+            results.append((f"{script_name}_{scope}", "成功", str(saved_path)))
+        else:
+            print(f"    [失败] 返回码: {return_code}")
+            fail_count += 1
+            results.append((f"{script_name}_{scope}", "失败", f"返回码={return_code}"))
+    
+    # 4. 运行 gpos（保存 HTML 文件）
+    script_name = "gpos"
+    print(f"\n>>> 正在采集: {script_name}")
+    output, return_code, extra_info = run_single_script(script_name, save_html=True)
+    
+    if return_code == 0:
+        saved_path = save_to_file(script_name, output)
+        print(f"    [成功] 已保存到: {saved_path}")
+        if extra_info.get("gpo_html_path"):
+            print(f"    [成功] GPO HTML 已保存到: {extra_info['gpo_html_path']}")
+        if extra_info.get("gpresult_html_path"):
+            print(f"    [成功] GPResult HTML 已保存到: {extra_info['gpresult_html_path']}")
+        success_count += 1
+        results.append((script_name, "成功", str(saved_path)))
+    else:
+        print(f"    [失败] 返回码: {return_code}")
+        fail_count += 1
+        results.append((script_name, "失败", f"返回码={return_code}"))
+    
+    # 5. 输出汇总
+    print("\n" + "=" * 60)
+    print("采集完成汇总")
+    print("=" * 60)
+    print(f"成功: {success_count} 项")
+    print(f"失败: {fail_count} 项")
+    print("\n详细结果:")
+    for name, status, detail in results:
+        print(f"  - {name}: {status} ({detail})")
+
+
+def main():
+    # 参数验证
+    if len(sys.argv) < 2:
+        print("用法: python main.py <脚本名称|all> [额外参数...]")
+        print("可用脚本:")
+        for name in SCRIPTS.keys():
+            print(f"  - {name}")
+        print("  - all (采集所有策略)")
+        sys.exit(3)
+    
+    # all 模式：采集所有策略
+    if sys.argv[1].lower() == "all":
+        run_all_policies()
+        return
+    
+    # 单个脚本模式
+    if SCRIPTS.get(sys.argv[1], 0) == 0:
+        print("argv invalid")
+        sys.exit(4)
+    
+    script_name = sys.argv[1]
     script_extra_args = sys.argv[2:] if len(sys.argv) > 2 else None
     
+    # 运行脚本
+    output, return_code, extra_info = run_single_script(script_name, extra_args=script_extra_args)
     
-    # 1. 调脚本拿到原始输出
-    if sys.argv[1] == "gpos":
-        Rawoutput = ReadGpoContent()
-        print(Rawoutput["overall"])
-        print(Rawoutput["gpresult"])
-        output = Rawoutput["raw_output"]
-    else:
-      output = run_powershell_script(SCRIPT_PATH,script_extra_args)      
-
+    if output is None:
+        sys.exit(1)
     
-    # 2. 解析输出
-    sections, return_code = parse_output(output)
-    #print(sections)
+    # 对于 gpos，输出额外内容
+    if script_name == "gpos" and extra_info:
+        print(extra_info.get("overall", ""))
+        print(extra_info.get("gpresult", ""))
+    
+    # 解析输出
+    sections, _ = parse_output(output)
 
-    # 3. 输出各个 section 内容（不包含 RETURN_CODE，不包含 command）
+    # 输出各个 section 内容
     print("===== 分割后的内容 =====")
     for i, sec in enumerate(sections, start=1):
         print(f"\n--- Section {i} ---")
@@ -243,13 +402,12 @@ def main():
         for ln in sec["lines"]:
             print(ln)
 
-    # 4. 最后单独输出一次 RETURN_CODE
+    # 最后单独输出一次 RETURN_CODE
     print("\n===== RETURN_CODE =====")
     print(return_code)
 
-    # 5. 如果返回码为0，保存结果到文件
+    # 如果返回码为0，保存结果到文件
     if return_code == 0:
-        script_name = sys.argv[1]
         saved_path = save_to_file(script_name, output)
         print("\n===== 结果已保存 =====")
         print(f"文件路径: {saved_path}")
