@@ -89,6 +89,15 @@ try {
 
     if ((Test-Path -LiteralPath $OutputPath) -and ((Get-Item $OutputPath).Length -gt 0)) {
         Write-Output ("[INFO] Windows Update log generated successfully: {0}" -f $OutputPath)
+        
+        # 读取并输出日志内容，供 main.py 捕获
+        Write-Output "---Windows Update Log Content---"
+        Get-Content -Path $OutputPath -Encoding UTF8 | ForEach-Object { Write-Output $_ }
+        Write-Output "---End of Windows Update Log---"
+        
+        # 删除临时日志文件
+        Remove-Item -LiteralPath $OutputPath -Force -ErrorAction SilentlyContinue
+        
         $overall = 0
     } else {
         Write-Output ("[WARN] Get-WindowsUpdateLog executed but file not found or empty: {0}" -f $OutputPath)
